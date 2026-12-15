@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 import openpyxl, json, urllib.parse
-wb=openpyxl.load_workbook('/home/hatch/workspace/your_files/Lo-trinh-TVTS-Da-Nang-cu-21-24-12-2026-v3.xlsx',read_only=True)
+wb=openpyxl.load_workbook('/home/hatch/workspace/your_files/Lo-trinh-TVTS-Da-Nang-cu-21-24-12-2026-v4.xlsx',read_only=True)
 ws=wb['Lo trinh 21-24.12']
 stops=[]
 for r in ws.iter_rows(min_row=4,values_only=True):
@@ -39,7 +39,7 @@ header h1{font-size:19px;margin:0 0 4px}header p{margin:0;font-size:13px;color:#
 footer{padding:18px 14px 30px;font-size:12.5px;color:#666;line-height:1.6}
 </style></head><body>
 <header><h1>TVTS Đà Nẵng cũ — 21–24/12/2026</h1>
-<p>22 trường công lập · sáng thứ 2 làm Nguyễn Trãi (Liên Chiểu) trước · <span id="prog"></span></p>
+<p>20 trường THPT công lập · sáng thứ 2 làm Nguyễn Trãi (Liên Chiểu) trước · <span id="prog"></span></p>
 <input id="search" placeholder="Tìm trường, hiệu trưởng, địa chỉ..."></header>
 <div class="tabs" id="tabs"></div>
 <main id="main"></main>
@@ -51,7 +51,7 @@ const done=JSON.parse(localStorage.getItem('tvts-dn-done')||'{}');
 const days=[...new Set(DATA.stops.map(s=>s.day))];
 const tabs=document.getElementById('tabs');
 function mkTab(id,label){const b=document.createElement('button');b.textContent=label;b.onclick=()=>{filter=id;render()};b.dataset.id=id;tabs.appendChild(b)}
-mkTab('all','Tất cả');days.forEach((d,i)=>mkTab(d,'Ngày '+(i+1)+' · '+d.split(',')[1].trim().split(' ')[0]));mkTab('priv','Tư thục (11)');
+mkTab('all','Tất cả');days.forEach((d,i)=>mkTab(d,'Ngày '+(i+1)+' · '+d.split(',')[1].trim().split(' ')[0]));mkTab('priv','Tư thục (2)');
 document.getElementById('search').oninput=e=>{q=e.target.value.toLowerCase();render()};
 function esc(s){return (s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function card(s,idx,isPriv){
@@ -75,7 +75,7 @@ function render(){
  [...tabs.children].forEach(b=>b.classList.toggle('on',b.dataset.id===filter));
  let h='';
  if(filter==='priv'){
-   h='<div class="day">Phụ lục — 11 trường tư thục/liên cấp/quốc tế (chèn thêm theo cụm nếu cần)</div>';
+   h='<div class="day">Phụ lục — 2 trường THPT tư thục (chèn thêm theo cụm nếu cần)</div>';
    DATA.priv.forEach((s,i)=>{if(match(s))h+=card(s,i,true)});
  }else{
    days.forEach(d=>{
@@ -88,7 +88,7 @@ function render(){
  }
  document.getElementById('main').innerHTML=h||'<div class="day">Không tìm thấy trường phù hợp.</div>';
  const n=DATA.stops.filter((s,i)=>done['s'+i]).length;
- document.getElementById('prog').textContent='đã xong '+n+'/22 trường';
+ document.getElementById('prog').textContent='đã xong '+n+'/20 trường';
 }
 render();
 </script></body></html>'''
