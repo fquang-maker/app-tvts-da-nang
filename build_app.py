@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 import openpyxl, json, urllib.parse
-wb=openpyxl.load_workbook('/home/hatch/workspace/your_files/Lo-trinh-TVTS-Da-Nang-cu-21-24-12-2026-v14.xlsx',read_only=True)
+wb=openpyxl.load_workbook('/home/hatch/workspace/your_files/Lo-trinh-TVTS-Da-Nang-cu-21-24-12-2026-v15.xlsx',read_only=True)
 ws=wb['Lo trinh 21-24.12']
 stops=[]
 for r in ws.iter_rows(min_row=4,values_only=True):
@@ -51,7 +51,7 @@ const done=JSON.parse(localStorage.getItem('tvts-dn-done')||'{}');
 const days=[...new Set(DATA.stops.map(s=>s.day))];
 const tabs=document.getElementById('tabs');
 function mkTab(id,label){const b=document.createElement('button');b.textContent=label;b.onclick=()=>{filter=id;render()};b.dataset.id=id;tabs.appendChild(b)}
-mkTab('all','Tất cả');days.forEach((d,i)=>mkTab(d,'Ngày '+(i+1)+' · '+d.split(',')[1].trim().split(' ')[0]));mkTab('priv','Tư thục (2)');
+mkTab('all','Tất cả');days.forEach((d,i)=>mkTab(d,'Ngày '+(i+1)+' · '+d.split(',')[1].trim().split(' ')[0]));mkTab('priv','Tư thục');
 document.getElementById('search').oninput=e=>{q=e.target.value.toLowerCase();render()};
 function esc(s){return (s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function card(s,idx,isPriv){
