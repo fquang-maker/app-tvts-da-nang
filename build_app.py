@@ -1,22 +1,19 @@
 # -*- coding: utf-8 -*-
 import openpyxl, json, urllib.parse
-wb=openpyxl.load_workbook('/home/hatch/workspace/your_files/Lo-trinh-TVTS-Da-Nang-cu-21-24-12-2026-v16.xlsx',read_only=True)
-ws=wb['Lo trinh 21-24.12']
-stops=[]
+wb=openpyxl.load_workbook('/home/hatch/workspace/your_files/Lo-trinh-TVTS-Da-Nang-21-23-12-2026-v19.xlsx',read_only=True)
+ws=wb['Lộ trình 20 điểm']
+stops=[]; day=''
 for r in ws.iter_rows(min_row=4,values_only=True):
-    if not r[2]: continue
-    stops.append(dict(day=r[0],gio=r[1],ten=r[2],dc=r[3],ht=r[4],sdt=r[5] or '',note=r[6] or ''))
-ws2=wb['Phu luc tu thuc']
+    if r[0] and isinstance(r[0],str) and r[0].startswith('Thứ'):
+        day=r[0]; continue
+    if not isinstance(r[0],(int,float)) or not r[2]: continue
+    stops.append(dict(day=day,gio=r[1],ten=r[2],dc=r[4],ht=r[7],sdt=(r[8] or '').strip(),note=r[3] or ''))
 priv=[]
-for r in ws2.iter_rows(min_row=4,values_only=True):
-    if not r[1]: continue
-    priv.append(dict(ten=r[1],dc=r[2],ht=r[3],sdt=r[4] or '',note=r[5] or ''))
-
 data=json.dumps({'stops':stops,'priv':priv},ensure_ascii=False)
 html='''<!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TVTS Đà Nẵng cũ 21–24/12/2026</title>
+<title>TVTS Đà Nẵng 21–23/12/2026</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#eef3f8;color:#1a1a1a}
 header{background:#0f2a54;color:#fff;padding:16px;position:sticky;top:0;z-index:10}
@@ -32,18 +29,20 @@ header h1{font-size:19px;margin:0 0 4px}header p{margin:0;font-size:13px;color:#
 .ten{font-size:17px;font-weight:700;margin:8px 0 4px}
 .meta{font-size:14px;color:#444;line-height:1.5}
 .note{font-size:13px;color:#8a5a00;background:#fff6e0;border-radius:8px;padding:6px 10px;margin-top:8px}
+.note.ok{color:#0b5a2a;background:#e6f6ec;font-weight:700}
+.note.bad{color:#b00020;background:#ffe9ec;font-weight:700}
 .warn{color:#b00020;font-weight:700}
 .btns{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
 .btns a,.btns button{text-decoration:none;border:0;border-radius:10px;padding:9px 14px;font-size:14px;font-weight:600;cursor:pointer}
 .call{background:#168c4a;color:#fff}.map{background:#2e75b6;color:#fff}.donebtn{background:#eef3f8;color:#0f2a54}
 footer{padding:18px 14px 30px;font-size:12.5px;color:#666;line-height:1.6}
 </style></head><body>
-<header><h1>TVTS Đà Nẵng cũ — 21–24/12/2026</h1>
-<p>20 trường (19 công lập + 1 ngoài công lập) · sáng thứ 2 làm Nguyễn Trãi (Liên Chiểu) trước · <span id="prog"></span></p>
+<header><h1>TVTS Đà Nẵng — 21–23/12/2026</h1>
+<p>20 trường · 3 ngày · chào cờ duy nhất Ông Ích Khiêm sáng thứ 3 · <span id="prog"></span></p>
 <input id="search" placeholder="Tìm trường, hiệu trưởng, địa chỉ..."></header>
 <div class="tabs" id="tabs"></div>
 <main id="main"></main>
-<footer>Hiệu trưởng/địa chỉ kiểm chứng 15/12/2026 (website trường, Sở GD&amp;ĐT Đà Nẵng, báo chính thống). SĐT hiệu trưởng chỉ hiện khi có nguồn chính thống; "chưa xác minh" nghĩa là chưa kiểm chứng được. Đánh dấu "Đã xong" lưu ngay trên điện thoại này.</footer>
+<footer>Lịch v19 (3 ngày 21–23/12/2026). Trường OK xếp trước; trường chưa gọi được xếp cuối ngày, giờ là khung dự kiến, phải gọi xác nhận trước khi đi. SĐT có dấu * chưa kiểm chứng độc lập — xác nhận danh tính khi gọi lần đầu. Đánh dấu "Đã xong" lưu ngay trên điện thoại này.</footer>
 <script>
 const DATA=__DATA__;
 let filter='all',q='';
@@ -51,7 +50,7 @@ const done=JSON.parse(localStorage.getItem('tvts-dn-done')||'{}');
 const days=[...new Set(DATA.stops.map(s=>s.day))];
 const tabs=document.getElementById('tabs');
 function mkTab(id,label){const b=document.createElement('button');b.textContent=label;b.onclick=()=>{filter=id;render()};b.dataset.id=id;tabs.appendChild(b)}
-mkTab('all','Tất cả');days.forEach((d,i)=>mkTab(d,'Ngày '+(i+1)+' · '+d.split(',')[1].trim().split(' ')[0]));mkTab('priv','Tư thục');
+mkTab('all','Tất cả');days.forEach((d,i)=>mkTab(d,'Ngày '+(i+1)+' · '+d.split(',')[1].trim().split(' ')[0]));
 document.getElementById('search').oninput=e=>{q=e.target.value.toLowerCase();render()};
 function esc(s){return (s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function card(s,idx,isPriv){
@@ -62,9 +61,9 @@ function card(s,idx,isPriv){
   ${s.gio?`<span class="gio">${esc(s.gio)}</span>`:''}
   <div class="ten">${esc(s.ten)}</div>
   <div class="meta">📍 ${esc(s.dc)}<br>👤 Hiệu trưởng: <b class="${htWarn?'warn':''}">${esc(s.ht)}</b>${s.sdt?` · <b>${esc(s.sdt)}</b>`:' · SĐT chưa xác minh'}</div>
-  ${s.note?`<div class="note">${esc(s.note)}</div>`:''}
+  ${s.note?`<div class="note ${/^OK|CV01/.test(s.note)?'ok':(/CHƯA|chưa|xin ý kiến/.test(s.note)?'bad':'')}">${esc(s.note)}</div>`:''}
   <div class="btns">
-   ${s.sdt?`<a class="call" href="tel:${s.sdt}">📞 Gọi HT</a>`:''}
+   ${s.sdt?`<a class="call" href="tel:${s.sdt.replace(/[^0-9]/g,'')}">📞 Gọi HT</a>`:''}
    <a class="map" href="${maps}" target="_blank" rel="noopener">🧭 Chỉ đường</a>
    <button class="donebtn" onclick="toggle('${key}')">${done[key]?'↩ Bỏ đánh dấu':'✓ Đã xong'}</button>
   </div></div>`;
@@ -74,10 +73,7 @@ function match(s){return !q||(s.ten+' '+s.dc+' '+s.ht).toLowerCase().includes(q)
 function render(){
  [...tabs.children].forEach(b=>b.classList.toggle('on',b.dataset.id===filter));
  let h='';
- if(filter==='priv'){
-   h='<div class="day">Phụ lục — 1 trường THPT tư thục (Khai Trí) (chèn thêm theo cụm nếu cần)</div>';
-   DATA.priv.forEach((s,i)=>{if(match(s))h+=card(s,i,true)});
- }else{
+ {
    days.forEach(d=>{
      if(filter!=='all'&&filter!==d)return;
      const list=DATA.stops.map((s,i)=>[s,i]).filter(([s])=>s.day===d&&match(s));
@@ -94,4 +90,9 @@ render();
 </script></body></html>'''
 html=html.replace('__DATA__',data)
 open('/home/hatch/workspace/app-tvts-da-nang/index.html','w',encoding='utf-8').write(html)
-print('stops',len(stops),'priv',len(priv))
+print('stops',len(stops))
+assert len(stops)==20, len(stops)
+phones=[x['sdt'].replace('*','').strip() for x in stops]
+assert len(set(phones))==20, phones
+assert any('Hòa Vang' in x['ten'] and 'xin ý kiến lại' in x['note'] for x in stops)
+print('phones unique ok, Hoa Vang note ok')
