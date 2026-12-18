@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 import openpyxl, json, urllib.parse
-wb=openpyxl.load_workbook('/home/hatch/workspace/your_files/Lo-trinh-TVTS-Da-Nang-21-23-12-2026-v27.xlsx',read_only=True)
+wb=openpyxl.load_workbook('/home/hatch/workspace/your_files/Lo-trinh-TVTS-Da-Nang-21-23-12-2026-v28.xlsx',read_only=True)
 ws=wb['Lộ trình 20 điểm']
 NOTES={
  'THPT Liên Chiểu':'OK — 6h30 sáng thứ 2, trường đầu tiên của chuyến',
@@ -8,7 +8,7 @@ NOTES={
  'THCS-THPT Nguyễn Khuyến':'OK',
  'THPT Hoàng Hoa Thám':'OK',
  'THPT Ngô Quyền':'OK',
- 'THPT Phạm Phú Thứ':'CHƯA GỌI ĐƯỢC — chưa chốt hẹn',
+ 'THPT Phạm Phú Thứ':'OK',
  'THPT Trần Phú':'CHƯA CHỐT HẸN — thay Khai Trí; hiệu trưởng Nguyễn Cửu Huy, SĐT là số văn phòng trường',
  'THPT Ông Ích Khiêm':'CV01 chào cờ — OK, 6h30 sáng thứ 3',
  'THPT Quang Trung':'OK',
@@ -21,7 +21,7 @@ NOTES={
  'THPT Nguyễn Văn Thoại':'OK',
  'THPT Võ Chí Công (Ngũ Hành Sơn)':'OK',
  'THPT Hòa Vang':'Cô chưa biết vào được không, xin ý kiến lại — chưa chốt hẹn',
- 'THPT Sơn Trà':'CHƯA GỌI ĐƯỢC — chưa chốt hẹn',
+ 'THPT Sơn Trà':'OK',
  'THPT Tôn Thất Tùng':'CHƯA GỌI ĐƯỢC — chưa chốt hẹn',
 }
 stops=[]; day=''
@@ -64,7 +64,7 @@ footer{padding:18px 14px 30px;font-size:12.5px;color:#666;line-height:1.6}
 <input id="search" placeholder="Tìm trường, hiệu trưởng, địa chỉ..."></header>
 <div class="tabs" id="tabs"></div>
 <main id="main"></main>
-<footer>Lịch v27 (3 ngày 21–23/12/2026), khung giờ 6h30, 9h00, 10h30, 14h00, 14h30, 15h30, 16h30. Thứ 2 xuất phát từ Huế 4h00–4h15, Liên Chiểu 6h30 đầu tiên; THPT Trần Phú (11 Lê Thánh Tôn, P. Hải Châu, hiệu trưởng Nguyễn Cửu Huy, SĐT văn phòng 02363822851) khung 16h30 thứ 2 thay Khai Trí, chưa chốt hẹn. Thứ 4 Tôn Thất Tùng 16h30 cuối cùng, 17h15 về Huế. Trường chưa chốt hẹn: giờ là khung dự kiến, phải gọi xác nhận trước khi đi. Một số SĐT chưa kiểm chứng độc lập — xác nhận danh tính khi gọi lần đầu. Đánh dấu "Đã xong" lưu ngay trên điện thoại này.</footer>
+<footer>Lịch v28 (3 ngày 21–23/12/2026), khung giờ 6h30, 9h00, 10h30, 14h00, 14h30, 15h30, 16h30. Thứ 2 xuất phát từ Huế 4h00–4h15, Liên Chiểu 6h30 đầu tiên; THPT Trần Phú (11 Lê Thánh Tôn, P. Hải Châu, hiệu trưởng Nguyễn Cửu Huy, SĐT văn phòng 02363822851) khung 16h30 thứ 2 thay Khai Trí, chưa chốt hẹn. Thứ 4 Tôn Thất Tùng 16h30 cuối cùng, 17h15 về Huế. Trường chưa chốt hẹn: giờ là khung dự kiến, phải gọi xác nhận trước khi đi. Một số SĐT chưa kiểm chứng độc lập — xác nhận danh tính khi gọi lần đầu. Đánh dấu "Đã xong" lưu ngay trên điện thoại này.</footer>
 <script>
 const DATA=__DATA__;
 let filter='all',q='';
