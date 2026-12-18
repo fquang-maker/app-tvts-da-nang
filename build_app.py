@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 import openpyxl, json, urllib.parse
-wb=openpyxl.load_workbook('/home/hatch/workspace/your_files/Lo-trinh-TVTS-Da-Nang-21-23-12-2026-v25.xlsx',read_only=True)
+wb=openpyxl.load_workbook('/home/hatch/workspace/your_files/Lo-trinh-TVTS-Da-Nang-21-23-12-2026-v26.xlsx',read_only=True)
 ws=wb['Lộ trình 20 điểm']
 NOTES={
  'THPT Liên Chiểu':'OK — 6h30 sáng thứ 2, trường đầu tiên của chuyến',
@@ -9,7 +9,7 @@ NOTES={
  'THPT Hoàng Hoa Thám':'OK',
  'THPT Ngô Quyền':'OK',
  'THPT Phạm Phú Thứ':'CHƯA GỌI ĐƯỢC — chưa chốt hẹn',
- 'THPT Khai Trí (tư thục)':'CHƯA CHỐT HẸN — trường tư thục khu Liên Chiểu cũ, bổ sung thay Nguyễn Trãi; hiệu trưởng chưa xác minh, SĐT là số văn phòng',
+ 'THPT Trần Phú':'CHƯA CHỐT HẸN — thay Khai Trí; hiệu trưởng Nguyễn Cửu Huy, SĐT là số văn phòng trường',
  'THPT Ông Ích Khiêm':'CV01 chào cờ — OK, 6h30 sáng thứ 3',
  'THPT Quang Trung':'OK',
  'THPT Nguyễn Hiền':'OK',
@@ -64,7 +64,7 @@ footer{padding:18px 14px 30px;font-size:12.5px;color:#666;line-height:1.6}
 <input id="search" placeholder="Tìm trường, hiệu trưởng, địa chỉ..."></header>
 <div class="tabs" id="tabs"></div>
 <main id="main"></main>
-<footer>Lịch v25 (3 ngày 21–23/12/2026), khung giờ 6h30, 9h00, 10h30, 14h00, 14h30, 15h30, 16h30. Thứ 2 xuất phát từ Huế 4h00–4h15, Liên Chiểu 6h30 đầu tiên; THPT Nguyễn Trãi đã bỏ, bổ sung THPT Khai Trí (tư thục, 116 Nguyễn Huy Tưởng) khung 16h30 thứ 2, chưa chốt hẹn, hiệu trưởng chưa xác minh. Thứ 4 Tôn Thất Tùng 16h30 cuối cùng, 17h15 về Huế. Trường chưa chốt hẹn: giờ là khung dự kiến, phải gọi xác nhận trước khi đi. SĐT có dấu * chưa kiểm chứng độc lập — xác nhận danh tính khi gọi lần đầu. Đánh dấu "Đã xong" lưu ngay trên điện thoại này.</footer>
+<footer>Lịch v26 (3 ngày 21–23/12/2026), khung giờ 6h30, 9h00, 10h30, 14h00, 14h30, 15h30, 16h30. Thứ 2 xuất phát từ Huế 4h00–4h15, Liên Chiểu 6h30 đầu tiên; THPT Trần Phú (11 Lê Thánh Tôn, P. Hải Châu, hiệu trưởng Nguyễn Cửu Huy, SĐT văn phòng 02363822851) khung 16h30 thứ 2 thay Khai Trí, chưa chốt hẹn. Thứ 4 Tôn Thất Tùng 16h30 cuối cùng, 17h15 về Huế. Trường chưa chốt hẹn: giờ là khung dự kiến, phải gọi xác nhận trước khi đi. SĐT có dấu * chưa kiểm chứng độc lập — xác nhận danh tính khi gọi lần đầu. Đánh dấu "Đã xong" lưu ngay trên điện thoại này.</footer>
 <script>
 const DATA=__DATA__;
 let filter='all',q='';
@@ -120,7 +120,8 @@ assert any('Hòa Vang' in x['ten'] and 'xin ý kiến lại' in x['note'] for x 
 assert stops[0]['ten']=='THPT Liên Chiểu' and stops[0]['gio'].startswith('6h30'), stops[0]
 assert stops[-1]['ten']=='THPT Tôn Thất Tùng' and '23/12' in stops[-1]['day'], stops[-1]
 assert not any('Nguyễn Trãi' in x['ten'] for x in stops)
-assert any('Khai Trí' in x['ten'] and '21/12' in x['day'] and x['gio'].startswith('16h30') for x in stops)
+assert any('Trần Phú' in x['ten'] and '21/12' in x['day'] and x['gio'].startswith('16h30') for x in stops)
+assert not any('Khai Trí' in x['ten'] for x in stops)
 assert sum('21/12' in x['day'] for x in stops)==7
 assert sum('22/12' in x['day'] for x in stops)==6
 assert sum('23/12' in x['day'] for x in stops)==7
