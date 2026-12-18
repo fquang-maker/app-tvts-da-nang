@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 import openpyxl, json, urllib.parse
-wb=openpyxl.load_workbook('/home/hatch/workspace/your_files/Lo-trinh-TVTS-Da-Nang-21-23-12-2026-v33.xlsx',read_only=True)
+wb=openpyxl.load_workbook('/home/hatch/workspace/your_files/Lo-trinh-TVTS-Da-Nang-21-23-12-2026-v34.xlsx',read_only=True)
 ws=wb['Lộ trình 20 điểm']
 NOTES={
  'THPT Liên Chiểu':'OK — 6h30 sáng thứ 2, trường đầu tiên của chuyến',
@@ -60,7 +60,7 @@ header h1{font-size:19px;margin:0 0 4px}header p{margin:0;font-size:13px;color:#
 footer{padding:18px 14px 30px;font-size:12.5px;color:#666;line-height:1.6}
 </style></head><body>
 <header><h1>TVTS Đà Nẵng — 21–23/12/2026</h1>
-<p>Lịch v33 · 20 trường · 3 ngày · chào cờ duy nhất Ông Ích Khiêm sáng thứ 3 · <span id="prog"></span></p>
+<p>Lịch v34 · 20 trường · 3 ngày · chào cờ duy nhất Ông Ích Khiêm sáng thứ 3 · <span id="prog"></span></p>
 <input id="search" placeholder="Tìm trường, hiệu trưởng, địa chỉ..."></header>
 <div class="tabs" id="tabs"></div>
 <main id="main"></main>
@@ -117,13 +117,13 @@ phones=[x['sdt'].replace('*','').strip() for x in stops]
 assert len(set(phones))==20, phones
 assert any('Hòa Vang' in x['ten'] and x['note']=='OK' for x in stops)
 assert stops[0]['ten']=='THPT Liên Chiểu' and stops[0]['gio'].startswith('6h30'), stops[0]
-assert stops[-1]['ten']=='THPT Tôn Thất Tùng' and '23/12' in stops[-1]['day'], stops[-1]
+assert stops[-1]['ten'].startswith('THPT Võ Chí Công') and '23/12' in stops[-1]['day'], stops[-1]
 assert not any('Nguyễn Trãi' in x['ten'] for x in stops)
-assert any('Trần Phú' in x['ten'] and '21/12' in x['day'] and x['gio'].startswith('16h30') for x in stops)
+assert any('Trần Phú' in x['ten'] and '22/12' in x['day'] and x['gio'].startswith('16h30') for x in stops)
 assert not any('Khai Trí' in x['ten'] for x in stops)
 assert sum('21/12' in x['day'] for x in stops)==7
-assert sum('22/12' in x['day'] for x in stops)==6
-assert sum('23/12' in x['day'] for x in stops)==7
+assert sum('22/12' in x['day'] for x in stops)==7
+assert sum('23/12' in x['day'] for x in stops)==6
 assert all(x['note'].startswith('OK') or x['note'].startswith('CV01') for x in stops), [x['note'] for x in stops]
 assert any('Trần Phú' in x['ten'] and x['sdt']=='0905107277' and x['note']=='OK' for x in stops)
 print('phones unique ok, 20/20 OK, order ok')
