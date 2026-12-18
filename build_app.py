@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 import openpyxl, json, urllib.parse
-wb=openpyxl.load_workbook('/home/hatch/workspace/your_files/Lo-trinh-TVTS-Da-Nang-21-23-12-2026-v31.xlsx',read_only=True)
+wb=openpyxl.load_workbook('/home/hatch/workspace/your_files/Lo-trinh-TVTS-Da-Nang-21-23-12-2026-v32.xlsx',read_only=True)
 ws=wb['Lộ trình 20 điểm']
 NOTES={
  'THPT Liên Chiểu':'OK — 6h30 sáng thứ 2, trường đầu tiên của chuyến',
@@ -15,12 +15,12 @@ NOTES={
  'THPT Nguyễn Hiền':'OK',
  'THPT Thanh Khê':'OK',
  'THPT Thái Phiên':'OK',
- 'THPT Phan Châu Trinh':'CHƯA GỌI ĐƯỢC — chưa chốt hẹn',
+ 'THPT Phan Châu Trinh':'OK',
  'THPT Phan Thành Tài':'OK',
  'THPT Cẩm Lệ':'OK',
  'THPT Nguyễn Văn Thoại':'OK',
  'THPT Võ Chí Công (Ngũ Hành Sơn)':'OK',
- 'THPT Hòa Vang':'Cô chưa biết vào được không, xin ý kiến lại — chưa chốt hẹn',
+ 'THPT Hòa Vang':'OK',
  'THPT Sơn Trà':'OK',
  'THPT Tôn Thất Tùng':'OK',
 }
@@ -60,7 +60,7 @@ header h1{font-size:19px;margin:0 0 4px}header p{margin:0;font-size:13px;color:#
 footer{padding:18px 14px 30px;font-size:12.5px;color:#666;line-height:1.6}
 </style></head><body>
 <header><h1>TVTS Đà Nẵng — 21–23/12/2026</h1>
-<p>Lịch v31 · 20 trường · 3 ngày · chào cờ duy nhất Ông Ích Khiêm sáng thứ 3 · <span id="prog"></span></p>
+<p>Lịch v32 · 20 trường · 3 ngày · chào cờ duy nhất Ông Ích Khiêm sáng thứ 3 · <span id="prog"></span></p>
 <input id="search" placeholder="Tìm trường, hiệu trưởng, địa chỉ..."></header>
 <div class="tabs" id="tabs"></div>
 <main id="main"></main>
@@ -115,7 +115,7 @@ print('stops',len(stops))
 assert len(stops)==20, len(stops)
 phones=[x['sdt'].replace('*','').strip() for x in stops]
 assert len(set(phones))==20, phones
-assert any('Hòa Vang' in x['ten'] and 'xin ý kiến lại' in x['note'] for x in stops)
+assert any('Hòa Vang' in x['ten'] and x['note']=='OK' for x in stops)
 assert stops[0]['ten']=='THPT Liên Chiểu' and stops[0]['gio'].startswith('6h30'), stops[0]
 assert stops[-1]['ten']=='THPT Tôn Thất Tùng' and '23/12' in stops[-1]['day'], stops[-1]
 assert not any('Nguyễn Trãi' in x['ten'] for x in stops)
@@ -124,4 +124,4 @@ assert not any('Khai Trí' in x['ten'] for x in stops)
 assert sum('21/12' in x['day'] for x in stops)==7
 assert sum('22/12' in x['day'] for x in stops)==6
 assert sum('23/12' in x['day'] for x in stops)==7
-print('phones unique ok, Hoa Vang note ok, order ok')
+print('phones unique ok, Hoa Vang OK, order ok')
