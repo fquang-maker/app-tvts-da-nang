@@ -1,13 +1,35 @@
 # -*- coding: utf-8 -*-
 import openpyxl, json, urllib.parse
-wb=openpyxl.load_workbook('/home/hatch/workspace/your_files/Lo-trinh-TVTS-Da-Nang-21-23-12-2026-v19.xlsx',read_only=True)
+wb=openpyxl.load_workbook('/home/hatch/workspace/your_files/Lo-trinh-TVTS-Da-Nang-21-23-12-2026-v21.xlsx',read_only=True)
 ws=wb['Lộ trình 20 điểm']
+NOTES={
+ 'THPT Liên Chiểu':'OK — 6h30 sáng thứ 2, trường đầu tiên của chuyến',
+ 'THPT Nguyễn Thượng Hiền':'OK',
+ 'THCS-THPT Nguyễn Khuyến':'OK — hẹn chiều thứ 2',
+ 'THPT Hoàng Hoa Thám':'OK — hẹn chiều thứ 2',
+ 'THPT Ngô Quyền':'OK — hẹn chiều thứ 2',
+ 'THPT Phạm Phú Thứ':'CHƯA GỌI ĐƯỢC — chưa chốt hẹn',
+ 'THPT Ông Ích Khiêm':'CV01 chào cờ — OK, sáng thứ 3 sau chào cờ',
+ 'THPT Quang Trung':'OK — sáng thứ 3 sau 9h',
+ 'THPT Nguyễn Hiền':'OK — chiều thứ 3',
+ 'THPT Thanh Khê':'OK — chiều thứ 3',
+ 'THPT Thái Phiên':'CHƯA GỌI ĐƯỢC — chưa chốt hẹn',
+ 'THPT Phan Châu Trinh':'CHƯA GỌI ĐƯỢC — chưa chốt hẹn',
+ 'THPT Phan Thành Tài':'OK — hẹn sáng thứ 4',
+ 'THPT Cẩm Lệ':'OK',
+ 'THPT Nguyễn Văn Thoại':'OK',
+ 'THPT Võ Chí Công (Ngũ Hành Sơn)':'OK',
+ 'THPT Hòa Vang':'Cô chưa biết vào được không, xin ý kiến lại — chưa chốt hẹn',
+ 'THPT Sơn Trà':'CHƯA GỌI ĐƯỢC — chưa chốt hẹn',
+ 'THPT Tôn Thất Tùng':'CHƯA GỌI ĐƯỢC — chưa chốt hẹn',
+ 'THPT Nguyễn Trãi':'Chưa có ghi chú liên hệ — trường cuối cùng của chuyến, chiều thứ 4',
+}
 stops=[]; day=''
 for r in ws.iter_rows(min_row=4,values_only=True):
     if r[0] and isinstance(r[0],str) and r[0].startswith('Thứ'):
         day=r[0]; continue
     if not isinstance(r[0],(int,float)) or not r[2]: continue
-    stops.append(dict(day=day,gio=r[1],ten=r[2],dc=r[4],ht=r[7],sdt=(r[8] or '').strip(),note=r[3] or ''))
+    stops.append(dict(day=day,gio=r[1],ten=r[2],dc=r[3],ht=r[6],sdt=(r[7] or '').strip(),note=NOTES.get(r[2],'')))
 priv=[]
 data=json.dumps({'stops':stops,'priv':priv},ensure_ascii=False)
 html='''<!DOCTYPE html>
@@ -42,7 +64,7 @@ footer{padding:18px 14px 30px;font-size:12.5px;color:#666;line-height:1.6}
 <input id="search" placeholder="Tìm trường, hiệu trưởng, địa chỉ..."></header>
 <div class="tabs" id="tabs"></div>
 <main id="main"></main>
-<footer>Lịch v19 (3 ngày 21–23/12/2026). Trường OK xếp trước; trường chưa gọi được xếp cuối ngày, giờ là khung dự kiến, phải gọi xác nhận trước khi đi. SĐT có dấu * chưa kiểm chứng độc lập — xác nhận danh tính khi gọi lần đầu. Đánh dấu "Đã xong" lưu ngay trên điện thoại này.</footer>
+<footer>Lịch v21 (3 ngày 21–23/12/2026). Thứ 2 xuất phát từ Huế 4h00–4h15, Liên Chiểu 6h30 đầu tiên; Nguyễn Trãi cuối chuyến 18h15 thứ 4, 19h00 về Huế. Trường OK xếp trước; trường chưa gọi được xếp cuối ngày, giờ là khung dự kiến, phải gọi xác nhận trước khi đi. SĐT có dấu * chưa kiểm chứng độc lập — xác nhận danh tính khi gọi lần đầu. Đánh dấu "Đã xong" lưu ngay trên điện thoại này.</footer>
 <script>
 const DATA=__DATA__;
 let filter='all',q='';
@@ -95,4 +117,8 @@ assert len(stops)==20, len(stops)
 phones=[x['sdt'].replace('*','').strip() for x in stops]
 assert len(set(phones))==20, phones
 assert any('Hòa Vang' in x['ten'] and 'xin ý kiến lại' in x['note'] for x in stops)
-print('phones unique ok, Hoa Vang note ok')
+assert stops[0]['ten']=='THPT Liên Chiểu' and stops[0]['gio'].startswith('6h30'), stops[0]
+assert stops[-1]['ten']=='THPT Nguyễn Trãi' and '23/12' in stops[-1]['day'], stops[-1]
+assert sum('21/12' in x['day'] for x in stops)==6
+assert sum('23/12' in x['day'] for x in stops)==8
+print('phones unique ok, Hoa Vang note ok, order ok')
