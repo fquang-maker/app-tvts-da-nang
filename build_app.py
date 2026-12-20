@@ -30,6 +30,34 @@ for r in ws.iter_rows(min_row=4,values_only=True):
         day=r[0]; continue
     if not isinstance(r[0],(int,float)) or not r[2]: continue
     stops.append(dict(day=day,gio=r[1],ten=r[2],dc=r[3],ht=r[4],sdt=(r[5] or '').strip(),note=NOTES.get(r[2],'')))
+
+ORDER=[
+ ('Thứ 2, 21/12/2026','THPT Liên Chiểu','6h30–7h45','CV 02',False),
+ ('Thứ 2, 21/12/2026','THPT Phạm Phú Thứ','9h00–10h00','CV 02',False),
+ ('Thứ 2, 21/12/2026','THPT Nguyễn Thượng Hiền','10h30–11h30','CV 02',False),
+ ('Thứ 2, 21/12/2026','THPT Thanh Khê','','CV 02',False),
+ ('Thứ 2, 21/12/2026','THPT Hoàng Hoa Thám','14h30–15h15','CV 02',False),
+ ('Thứ 2, 21/12/2026','THPT Ngô Quyền','15h30–16h15','CV 02',False),
+ ('Thứ 2, 21/12/2026','THPT Tôn Thất Tùng','15h30–16h15','CV 02',True),
+ ('Thứ 2, 21/12/2026','THPT Sơn Trà','16h30–17h15','CV 02',True),
+ ('Thứ 3, 22/12/2026','THPT Ông Ích Khiêm','6h30–7h45','CV 01, CV 02',False),
+ ('Thứ 3, 22/12/2026','THPT Hòa Vang','','CV 02',True),
+ ('Thứ 3, 22/12/2026','THPT Cẩm Lệ','','CV 02',True),
+ ('Thứ 3, 22/12/2026','THCS-THPT Nguyễn Khuyến','','CV 02',True),
+ ('Thứ 3, 22/12/2026','THPT Nguyễn Hiền','10h30–11h30','CV 02',False),
+ ('Thứ 3, 22/12/2026','THPT Quang Trung','','CV 02',False),
+ ('Thứ 3, 22/12/2026','THPT Thái Phiên','14h30–15h15','CV 02',False),
+ ('Thứ 3, 22/12/2026','THPT Trần Phú','16h30–17h15','CV 02',False),
+ ('Thứ 3, 22/12/2026','THPT Phan Châu Trinh','15h30–16h15','CV 02',False),
+ ('Thứ 4, 23/12/2026','THPT Phan Thành Tài','6h30–7h45','CV 02',False),
+ ('Thứ 4, 23/12/2026','THPT Nguyễn Văn Thoại','9h00–10h00','CV 02',False),
+ ('Thứ 4, 23/12/2026','THPT Võ Chí Công (Ngũ Hành Sơn)','15h30–16h15','CV 02',False),
+]
+by={x['ten']:x for x in stops}
+assert set(by)=={o[1] for o in ORDER} and len(ORDER)==20
+stops=[]
+for day,ten,gio,cv,red in ORDER:
+    x=dict(by[ten]); x.update(day=day,gio=gio,cv=cv,red=red); stops.append(x)
 priv=[]
 data=json.dumps({'stops':stops,'priv':priv},ensure_ascii=False)
 html='''<!DOCTYPE html>
@@ -48,7 +76,7 @@ header h1{font-size:19px;margin:0 0 4px}header p{margin:0;font-size:13px;color:#
 .card{background:#fff;border-radius:14px;margin:10px 12px;padding:14px;box-shadow:0 1px 4px rgba(0,0,0,.1)}
 .card.done{opacity:.55}
 .gio{display:inline-block;background:#e67e22;color:#fff;font-weight:700;border-radius:8px;padding:2px 10px;font-size:14px}
-.ten{font-size:17px;font-weight:700;margin:8px 0 4px}
+.gio.nogio{background:#888}.ten.red{color:#c00000}.cv{display:inline-block;background:#eef3f8;color:#0f2a54;font-weight:700;border-radius:8px;padding:2px 10px;font-size:13px;margin-left:6px}.ten{font-size:17px;font-weight:700;margin:8px 0 4px}
 .meta{font-size:14px;color:#444;line-height:1.5}
 .note{font-size:13px;color:#8a5a00;background:#fff6e0;border-radius:8px;padding:6px 10px;margin-top:8px}
 .note.ok{color:#0b5a2a;background:#e6f6ec;font-weight:700}
@@ -60,7 +88,7 @@ header h1{font-size:19px;margin:0 0 4px}header p{margin:0;font-size:13px;color:#
 footer{padding:18px 14px 30px;font-size:12.5px;color:#666;line-height:1.6}
 </style></head><body>
 <header><h1>TVTS Đà Nẵng — 21–23/12/2026</h1>
-<p>Lịch v35 · 20 trường · 3 ngày · chào cờ duy nhất Ông Ích Khiêm sáng thứ 3 · <span id="prog"></span></p>
+<p>Lịch v36 · 20 trường · 3 ngày · chào cờ duy nhất Ông Ích Khiêm sáng thứ 3 · <span id="prog"></span></p>
 <p style="margin-top:8px"><a href="checklist.html" style="color:#ffd166;font-weight:700;font-size:15px">✅ Checklist đồ dùng đi Đà Nẵng</a></p>
 <input id="search" placeholder="Tìm trường, hiệu trưởng, địa chỉ..."></header>
 <div class="tabs" id="tabs"></div>
@@ -80,8 +108,8 @@ function card(s,idx,isPriv){
  const maps='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(s.ten+', '+s.dc+', Đà Nẵng');
  const htWarn=/CHƯA XÁC MINH/.test(s.ht||'');
  return `<div class="card ${done[key]?'done':''}">
-  ${s.gio?`<span class="gio">${esc(s.gio)}</span>`:''}
-  <div class="ten">${esc(s.ten)}</div>
+  ${s.gio?`<span class="gio">${esc(s.gio)}</span>`:`<span class="gio nogio">Chưa ghi giờ</span>`}${s.cv?`<span class="cv">${esc(s.cv)}</span>`:''}
+  <div class="ten ${s.red?'red':''}">${esc(s.ten)}</div>
   <div class="meta">📍 ${esc(s.dc)}<br>👤 Hiệu trưởng: <b class="${htWarn?'warn':''}">${esc(s.ht)}</b>${s.sdt?` · <b>${esc(s.sdt)}</b>`:' · SĐT chưa xác minh'}</div>
   ${s.note?`<div class="note ${/^OK|CV01/.test(s.note)?'ok':(/CHƯA|chưa|xin ý kiến/.test(s.note)?'bad':'')}">${esc(s.note)}</div>`:''}
   <div class="btns">
@@ -100,8 +128,8 @@ function render(){
      if(filter!=='all'&&filter!==d)return;
      const list=DATA.stops.map((s,i)=>[s,i]).filter(([s])=>s.day===d&&match(s));
      if(!list.length)return;
-     h+=`<div class="day">${esc(d)}</div>`;
-     list.forEach(([s,i])=>h+=card(s,i,false));
+     h+=`<div class="day">${esc(d)}</div>`; if(d.startsWith('Thứ 2'))h+='<div class="card"><span class="gio">4h00–4h15</span><div class="ten">Xuất phát từ Huế đi Đà Nẵng</div></div>';
+     list.forEach(([s,i])=>h+=card(s,i,false)); if(d.startsWith('Thứ 4'))h+='<div class="card"><span class="gio">17h00</span><div class="ten">Về Huế</div></div>';
    });
  }
  document.getElementById('main').innerHTML=h||'<div class="day">Không tìm thấy trường phù hợp.</div>';
@@ -122,9 +150,9 @@ assert stops[-1]['ten'].startswith('THPT Võ Chí Công') and '23/12' in stops[-
 assert not any('Nguyễn Trãi' in x['ten'] for x in stops)
 assert any('Trần Phú' in x['ten'] and '22/12' in x['day'] and x['gio'].startswith('16h30') for x in stops)
 assert not any('Khai Trí' in x['ten'] for x in stops)
-assert sum('21/12' in x['day'] for x in stops)==7
-assert sum('22/12' in x['day'] for x in stops)==7
-assert sum('23/12' in x['day'] for x in stops)==6
+assert sum('21/12' in x['day'] for x in stops)==8
+assert sum('22/12' in x['day'] for x in stops)==9
+assert sum('23/12' in x['day'] for x in stops)==3
 assert all(x['note'].startswith('OK') or x['note'].startswith('CV01') for x in stops), [x['note'] for x in stops]
 assert any('Trần Phú' in x['ten'] and x['sdt']=='0905107277' and x['note']=='OK' for x in stops)
 print('phones unique ok, 20/20 OK, order ok')
