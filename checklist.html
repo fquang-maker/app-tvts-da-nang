@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Checklist đồ dùng — TVTS Đà Nẵng 21–23/12/2026</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#eef3f8;color:#1a1a1a;padding-bottom:40px}
+header{background:#0f2a54;color:#fff;padding:16px;position:sticky;top:0;z-index:10}
+header h1{font-size:20px;margin:0 0 4px}header p{margin:0;font-size:14px;color:#bed7f5;line-height:1.5}
+header a{color:#ffd166;font-weight:700}
+.bar{height:12px;background:rgba(255,255,255,.25);border-radius:999px;margin-top:12px;overflow:hidden}
+.bar i{display:block;height:100%;background:#2ecc71;width:0;transition:width .25s}
+#prog{font-weight:700;color:#fff}
+h2{margin:20px 14px 8px;font-size:17px;color:#0f2a54}
+.item{display:flex;gap:14px;align-items:flex-start;background:#fff;margin:8px 12px;padding:16px 14px;border-radius:14px;box-shadow:0 1px 4px rgba(0,0,0,.1);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.item input{width:30px;height:30px;flex:0 0 30px;margin:0;accent-color:#168c4a}
+.item .t{font-size:17px;line-height:1.45}
+.item .s{font-size:14px;color:#555;line-height:1.45;margin-top:2px}
+.item.done{opacity:.55}.item.done .t{text-decoration:line-through}
+.warn{background:#fff6e0;border-left:6px solid #e67e22;margin:12px;padding:12px 14px;border-radius:10px;font-size:15px;line-height:1.55}
+.btns{display:flex;gap:10px;margin:22px 12px 0}
+.btns button{flex:1;border:0;border-radius:12px;padding:15px;font-size:16px;font-weight:700;cursor:pointer}
+#reset{background:#fff;color:#b00020}#print{background:#2e75b6;color:#fff}
+footer{padding:16px 14px;font-size:13px;color:#666;line-height:1.6}
+@media print{header{position:static}.btns{display:none}.item{box-shadow:none;border:1px solid #ccc}}
+</style></head><body>
+<header><h1>Checklist đồ dùng đi Đà Nẵng</h1>
+<p>TVTS 21–23/12/2026 · xuất phát <b>4h00 thứ Hai 21/12</b> · 20 trường · 3 ngày 2 đêm<br>
+<a href="./">← Mở app lộ trình 20 trường</a> · <span id="prog"></span></p>
+<div class="bar"><i id="fill"></i></div></header>
+<div class="warn">🌧 <b>Thứ Hai 21/12 mưa</b> (Huế khả năng mưa 70%, Đà Nẵng mưa buổi sáng): bọc chống ướt riêng cho ấn phẩm giấy, mang áo mưa/ô, giày dự phòng.</div>
+<main id="main"></main>
+<div class="btns"><button id="print">🖨 In checklist</button><button id="reset">↺ Bỏ tick tất cả</button></div>
+<footer>Tick lưu tự động trên điện thoại này, đóng trang mở lại vẫn còn. Định mức ấn phẩm: mỗi trường × 20 trường.</footer>
+<script>
+const GROUPS=[
+["📄 Giấy tờ / hồ sơ",[
+["Tờ trình TVTS Đà Nẵng (bản đã ký)",""],
+["Kế hoạch + dự trù kinh phí (bản đã ký)","Kèm phụ lục lịch trình 20 trường"],
+["Giấy đi đường của đoàn","Đủ 5 người, đóng dấu"],
+["Lộ trình in bản v35","Bản giấy dự phòng khi hết pin/mất mạng"],
+["Danh sách SĐT hiệu trưởng 20 trường","Đã có trong app lộ trình; in kèm 1 bản"],
+["Phiếu đăng ký xe / xác nhận xe 16 chỗ + SĐT lái xe","Chốt điểm đón 4h00 thứ Hai tại Trường"],
+["CCCD / giấy tờ tùy thân","Của anh; nhắc đoàn mang theo"],
+]],
+["🎁 Ấn phẩm — 20 trường (tổng số)",[
+["40 bì móc khóa","2 bì/trường"],
+["20 hộp bút bi","1 hộp/trường"],
+["10 hộp bút chì","1/2 hộp/trường"],
+["40 lốc thước","2 lốc/trường"],
+["100–200 tờ A3","5–10 tờ/trường"],
+["20 banron","1 cái/trường"],
+["4.000 phiếu bốc thăm","200 phiếu/trường"],
+["Cờ HUE","Theo kế hoạch ấn phẩm của đoàn"],
+["Bọc/túi chống ướt cho ấn phẩm giấy","Bắt buộc cho ngày mưa thứ Hai; chia sẵn theo ngày/trường nếu được"],
+["Túi/thùng chia ấn phẩm theo ngày","Ngày 1: 7 trường · Ngày 2: 7 trường · Ngày 3: 6 trường"],
+]],
+["💻 Thiết bị",[
+["Laptop + sạc","File lộ trình, kế hoạch, slide/tư liệu TVTS"],
+["Điện thoại sạc đầy + cáp sạc",""],
+["Pin dự phòng (sạc đầy)","Đi từ 4h00, di chuyển cả ngày"],
+["Loa / mic (nếu đoàn dùng)","Kiểm tra pin trước"],
+["Máy ảnh hoặc điện thoại chụp hình","Chụp tư liệu từng trường; dọn bộ nhớ trống"],
+["Ổ cắm chia / phích chuyển","Sạc nhiều thiết bị ở khách sạn"],
+]],
+["🎒 Cá nhân — 3 ngày 2 đêm",[
+["Quần áo 3 ngày + đồ ngủ","Thứ Hai mưa, 19–22°C; thứ Ba–Tư ấm hơn 22–26°C"],
+["Áo khoác ấm nhẹ","Xuất phát 4h00 sáng lạnh"],
+["Áo mưa + ô",""],
+["Giày dự phòng","Phòng giày ướt ngày mưa"],
+["Đồ vệ sinh cá nhân","Bàn chải, kem đánh răng, sữa tắm/dầu gội"],
+["Thuốc cá nhân","Thuốc cảm, đau đầu, đau bụng, băng cá nhân"],
+["Khăn giấy / khăn ướt",""],
+["Túi đựng đồ ướt/bẩn",""],
+]],
+["💰 Tiền / tạm ứng / chứng từ",[
+["Tiền tạm ứng đã nhận","Theo giấy đề nghị tạm ứng 46.000.000đ"],
+["Tiền mặt lẻ + tiền chi hỗ trợ các trường","Chia phong bì theo trường nếu đoàn thống nhất"],
+["Biên nhận / giấy ký nhận của trường","Đủ 20 trường + bút ký"],
+["Giữ hóa đơn lưu trú, ăn uống, xăng xe","Phục vụ thanh toán sau chuyến"],
+["Thẻ ngân hàng + ít tiền mặt dự phòng",""],
+]],
+["⏰ Tối Chủ nhật / trước giờ xuất phát",[
+["Sạc đầy điện thoại, pin dự phòng, laptop",""],
+["Đặt báo thức dậy trước 4h00","Đoàn xuất phát 4h00 thứ Hai 21/12 tại Trường"],
+["Xác nhận lại xe + lái xe + điểm đón",""],
+["Nhắc đoàn giờ tập trung",""],
+["Kiểm tra lại ấn phẩm đã lên xe / sẵn sàng bốc","Đặc biệt phần ngày 1 (7 trường) để trên cùng"],
+]],
+];
+const KEY='checklist-dn-2026';
+let state={};try{state=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const main=document.getElementById('main');let total=0;
+GROUPS.forEach((g,gi)=>{
+ const h=document.createElement('h2');h.textContent=g[0];main.appendChild(h);
+ g[1].forEach((it,ii)=>{
+  total++;const id=gi+'-'+ii;
+  const lab=document.createElement('label');lab.className='item'+(state[id]?' done':'');
+  lab.innerHTML='<input type="checkbox" '+(state[id]?'checked':'')+'><span><span class="t"></span>'+(it[1]?'<div class="s"></div>':'')+'</span>';
+  lab.querySelector('.t').textContent=it[0];
+  if(it[1])lab.querySelector('.s').textContent=it[1];
+  lab.querySelector('input').onchange=e=>{state[id]=e.target.checked;localStorage.setItem(KEY,JSON.stringify(state));lab.classList.toggle('done',e.target.checked);prog()};
+  main.appendChild(lab);
+ });
+});
+function prog(){const d=Object.values(state).filter(Boolean).length;
+ document.getElementById('prog').textContent='Đã tick '+d+'/'+total+' mục';
+ document.getElementById('fill').style.width=(total?d/total*100:0)+'%';}
+prog();
+document.getElementById('print').onclick=()=>window.print();
+document.getElementById('reset').onclick=()=>{if(confirm('Bỏ tick tất cả?')){state={};localStorage.removeItem(KEY);location.reload()}};
+</script></body></html>
