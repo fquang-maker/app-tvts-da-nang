@@ -2,6 +2,10 @@
 <html lang="vi"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>TVTS Đà Nẵng 21–23/12/2026</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0f2a54">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#eef3f8;color:#1a1a1a}
 header{background:#0f2a54;color:#fff;padding:16px;position:sticky;top:0;z-index:10}
@@ -28,6 +32,7 @@ footer{padding:18px 14px 30px;font-size:12.5px;color:#666;line-height:1.6}
 <header><h1>TVTS Đà Nẵng — 21–23/12/2026</h1>
 <p>Lịch v39 · 20 trường · 3 ngày · chào cờ duy nhất Ông Ích Khiêm sáng thứ 3 · <span id="prog"></span></p>
 <p style="margin-top:8px"><a href="checklist.html" style="color:#ffd166;font-weight:700;font-size:15px">✅ Checklist đồ dùng đi Đà Nẵng</a></p>
+<p style="margin-top:8px"><button id="installBtn" style="background:#ffd166;color:#0f2a54;border:0;border-radius:10px;padding:9px 16px;font-size:15px;font-weight:700;cursor:pointer">📲 Cài app lên điện thoại</button></p>
 <input id="search" placeholder="Tìm trường, hiệu trưởng, địa chỉ..."></header>
 <div class="tabs" id="tabs"></div>
 <main id="main"></main>
@@ -78,5 +83,12 @@ function render(){
  const n=DATA.stops.filter((s,i)=>done['s'+i]).length;
  document.getElementById('prog').textContent='đã xong '+n+'/20 trường';
 }
+let deferredPrompt=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e});
+document.getElementById('installBtn').onclick=async()=>{
+ if(deferredPrompt){deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null}
+ else alert('Cách cài app:\n• Android/Chrome: bấm menu ⋮ góc trên phải → "Cài đặt ứng dụng" (hoặc "Thêm vào màn hình chính").\n• iPhone/Safari: bấm Chia sẻ → "Thêm vào MH chính".\nCài xong mở từ biểu tượng TVTS Đà Nẵng ngoài màn hình chính, dùng được cả khi mất mạng.');
+};
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 render();
 </script></body></html>
