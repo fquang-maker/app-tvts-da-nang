@@ -84,11 +84,11 @@ header h1{font-size:19px;margin:0 0 4px}header p{margin:0;font-size:13px;color:#
 .warn{color:#b00020;font-weight:700}
 .btns{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
 .btns a,.btns button{text-decoration:none;border:0;border-radius:10px;padding:9px 14px;font-size:14px;font-weight:600;cursor:pointer}
-.call{background:#168c4a;color:#fff}.map{background:#2e75b6;color:#fff}.donebtn{background:#eef3f8;color:#0f2a54}
+.call{background:#168c4a;color:#fff}.sms{background:#7c3aed;color:#fff}.map{background:#2e75b6;color:#fff}.donebtn{background:#eef3f8;color:#0f2a54}
 footer{padding:18px 14px 30px;font-size:12.5px;color:#666;line-height:1.6}
 </style></head><body>
 <header><h1>TVTS Đà Nẵng — 21–23/12/2026</h1>
-<p>Lịch v36 · 20 trường · 3 ngày · chào cờ duy nhất Ông Ích Khiêm sáng thứ 3 · <span id="prog"></span></p>
+<p>Lịch v37 · 20 trường · 3 ngày · chào cờ duy nhất Ông Ích Khiêm sáng thứ 3 · <span id="prog"></span></p>
 <p style="margin-top:8px"><a href="checklist.html" style="color:#ffd166;font-weight:700;font-size:15px">✅ Checklist đồ dùng đi Đà Nẵng</a></p>
 <input id="search" placeholder="Tìm trường, hiệu trưởng, địa chỉ..."></header>
 <div class="tabs" id="tabs"></div>
@@ -102,6 +102,7 @@ const tabs=document.getElementById('tabs');
 function mkTab(id,label){const b=document.createElement('button');b.textContent=label;b.onclick=()=>{filter=id;render()};b.dataset.id=id;tabs.appendChild(b)}
 mkTab('all','Tất cả');days.forEach((d,i)=>mkTab(d,'Ngày '+(i+1)+' · '+d.split(',')[1].trim().split(' ')[0]));
 document.getElementById('search').oninput=e=>{q=e.target.value.toLowerCase();render()};
+function smsBody(t){return encodeURIComponent('Em Quang chào '+t+'. Đoàn Tư vấn tuyển sinh xin phép được đến thăm '+t+' và quý Trường vào buổi sáng mai hoặc chiều mai.')}
 function esc(s){return (s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function card(s,idx,isPriv){
  const key=(isPriv?'p':'s')+idx;
@@ -113,7 +114,7 @@ function card(s,idx,isPriv){
   <div class="meta">📍 ${esc(s.dc)}<br>👤 Hiệu trưởng: <b class="${htWarn?'warn':''}">${esc(s.ht)}</b>${s.sdt?` · <b>${esc(s.sdt)}</b>`:' · SĐT chưa xác minh'}</div>
   ${s.note?`<div class="note ${/^OK|CV01/.test(s.note)?'ok':(/CHƯA|chưa|xin ý kiến/.test(s.note)?'bad':'')}">${esc(s.note)}</div>`:''}
   <div class="btns">
-   ${s.sdt?`<a class="call" href="tel:${s.sdt.replace(/[^0-9]/g,'')}">📞 Gọi HT</a>`:''}
+   ${s.sdt?`<a class="call" href="tel:${s.sdt.replace(/[^0-9]/g,'')}">📞 Gọi HT</a><a class="sms" href="sms:${s.sdt.replace(/[^0-9]/g,'')}?&body=${smsBody('Thầy')}">💬 SMS Thầy</a><a class="sms" href="sms:${s.sdt.replace(/[^0-9]/g,'')}?&body=${smsBody('Cô')}">💬 SMS Cô</a>`:''}
    <a class="map" href="${maps}" target="_blank" rel="noopener">🧭 Chỉ đường</a>
    <button class="donebtn" onclick="toggle('${key}')">${done[key]?'↩ Bỏ đánh dấu':'✓ Đã xong'}</button>
   </div></div>`;
