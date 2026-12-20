@@ -92,7 +92,7 @@ header h1{font-size:19px;margin:0 0 4px}header p{margin:0;font-size:13px;color:#
 footer{padding:18px 14px 30px;font-size:12.5px;color:#666;line-height:1.6}
 </style></head><body>
 <header><h1>TVTS Đà Nẵng — 21–23/12/2026</h1>
-<p>Lịch v39 · 20 trường · 3 ngày · chào cờ duy nhất Ông Ích Khiêm sáng thứ 3 · <span id="prog"></span></p>
+<p>Lịch v40 · 20 trường · 3 ngày · chào cờ duy nhất Ông Ích Khiêm sáng thứ 3 · <span id="prog"></span></p>
 <p style="margin-top:8px"><a href="checklist.html" style="color:#ffd166;font-weight:700;font-size:15px">✅ Checklist đồ dùng đi Đà Nẵng</a></p>
 <p style="margin-top:8px"><button id="installBtn" style="background:#ffd166;color:#0f2a54;border:0;border-radius:10px;padding:9px 16px;font-size:15px;font-weight:700;cursor:pointer">📲 Cài app lên điện thoại</button></p>
 <input id="search" placeholder="Tìm trường, hiệu trưởng, địa chỉ..."></header>
@@ -108,7 +108,7 @@ function mkTab(id,label){const b=document.createElement('button');b.textContent=
 mkTab('all','Tất cả');days.forEach((d,i)=>mkTab(d,'Ngày '+(i+1)+' · '+d.split(',')[1].trim().split(' ')[0]));
 document.getElementById('search').oninput=e=>{q=e.target.value.toLowerCase();render()};
 function buoi(gio){const m=(gio||'').match(/^(\d{1,2})h/);if(!m)return 'sáng mai hoặc chiều mai';return parseInt(m[1])<12?'sáng mai':'chiều mai'}
-function msgText(t,gio){return 'Dạ em Quang chào '+t+' ah. Đoàn Tư vấn tuyển sinh Trường Đại học Kinh tế Huế xin phép được đến thăm '+t+' và quý Trường vào buổi '+buoi(gio)+' ạ. Kính mong '+t+' đồng ý ah. Em cảm ơn '+t+'.'}
+function msgText(t,gio){return 'Dạ em Quang chào '+t+' ah. Đoàn Tư vấn tuyển sinh Trường Đại học Kinh tế Huế xin phép được đến thăm '+t+' và quý Trường vào buổi '+buoi(gio)+' ạ. Kính mong '+t+' đồng ý ah. Em cảm ơn '+t+' ạ.'}
 function smsBody(t,gio){return encodeURIComponent(msgText(t,gio))}
 async function zalo(t,sdt,gio){const txt=msgText(t,gio);try{await navigator.clipboard.writeText(txt)}catch(e){const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove()}alert('Đã sao chép tin nhắn mẫu. Zalo mở ra, anh dán (nhấn giữ ô nhập tin → Dán) rồi gửi.');window.open('https://zalo.me/'+sdt,'_blank')}
 function esc(s){return (s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
